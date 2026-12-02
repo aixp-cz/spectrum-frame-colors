@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "z80-emulator": "2.3.0"
+  }
+}

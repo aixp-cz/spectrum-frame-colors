@@ -1,0 +1,8 @@
+# Preserve experimental inputs, exports, and source bytes across platforms.
+* -text
+*.rgb binary
+*.scr binary
+*.tap binary
+*.png binary
+*.jpg binary
+*.zip binary

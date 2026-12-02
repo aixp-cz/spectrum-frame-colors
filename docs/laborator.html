@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101619">
+  <meta name="description" content="Lokální laboratoř pro zkoumání časového míchání barev na ZX Spectru.">
+  <title>Barva mezi snímky — ZX Spectrum</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="text-link" href="https://aixp.cz">Domů</a>
+    <span class="top-note">Codex / GPT-6, přesná verze neuvedena · 2. 12. 2026</span>
+    <a class="brand" href="#top" aria-label="Barva mezi snímky, začátek"><span class="brand-mark" aria-hidden="true"></span>Barva mezi snímky</a>
+    <span class="lab-model-note">Sinclair ZX Spectrum · 48K · jedna bitmapa, dva atributy</span>
+    <a class="text-link" href="index.html">Do výkladu</a>
+    <a class="text-link" href="#model">Jak to funguje</a>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Experiment s časovým mícháním barev</div>
+      <h1 id="page-title">Barva mezi snímky</h1>
+      <p class="lead">Lépe aproximovaný průměr může znamenat výraznější rozdíl mezi snímky A a B.</p>
+      <p class="lede-detail">Porovnejte statický obraz s řešením, které na stejných pixelech střídá dvě sady atributů.</p>
+    </section>
+
+    <section class="workspace" aria-label="Laboratoř">
+      <div class="controls panel">
+        <div class="control-row source-controls">
+          <label for="preset">Vstupní motiv</label>
+          <select id="preset">
+            <option value="sunset">Západ slunce</option>
+            <option value="gradient" selected>Barevné přechody</option>
+            <option value="clash">Paletová past</option>
+            <option value="earthrise">Earthrise · NASA / Bill Anders</option>
+            <option value="local" hidden>Místní obrázek</option>
+          </select>
+          <label class="upload-button" for="image-file">Otevřít obrázek</label>
+          <input id="image-file" type="file" accept="image/*" class="visually-hidden">
+        </div>
+        <div class="control-row lambda-controls">
+          <label for="lambda">Váha rozdílu snímků <span class="lambda-symbol">λ</span></label>
+          <select id="lambda-preset" aria-label="Předvolba váhy λ">
+            <option value="0">0 · bez penalizace</option>
+            <option value="0.005">0,005</option>
+            <option value="0.02" selected>0,02 · výchozí</option>
+            <option value="0.08">0,08</option>
+            <option value="0.25">0,25 · statický limit</option>
+            <option value="custom">Vlastní</option>
+          </select>
+          <input id="lambda-range" type="range" min="0" max="0.25" step="0.001" value="0.02" aria-label="Vlastní hodnota lambda">
+          <output id="lambda-value" for="lambda-range">0,020</output>
+          <label class="phase-toggle"><input id="phase" type="checkbox"> Prohodit fázi buněk</label>
+        </div>
+      </div>
+
+      <div class="status-row" role="status" aria-live="polite" aria-atomic="true">
+        <span id="status-dot" class="status-dot" aria-hidden="true"></span><span id="status">Spouštím laboratoř… Pokud se nic nezmění, otevřete ji přes localhost, ne přes file://.</span>
+        <progress id="progress" max="100" value="0" hidden aria-label="Průběh výpočtu"></progress>
+      </div>
+
+      <div class="views" aria-label="Porovnání obrazů">
+        <article class="view-card panel">
+          <div class="view-heading"><div><h2>Vstup</h2><p>256 × 192 · RGB</p></div><span class="view-tag">Předloha</span></div>
+          <button class="canvas-button" type="button" data-inspect="input" aria-label="Prohlédnout buňku vstupního obrazu"><canvas id="input-canvas" width="256" height="192"></canvas></button>
+          <div class="view-foot"><span>Středový ořez 4:3</span><span id="source-name">Barevné přechody</span></div>
+        </article>
+        <article class="view-card panel">
+          <div class="view-heading"><div><h2>Statické optimum</h2><p>SCR · jedna sada atributů</p></div><span class="view-tag">Srovnání</span></div>
+          <button class="canvas-button" type="button" data-inspect="static" aria-label="Prohlédnout buňku statického řešení"><canvas id="static-canvas" width="256" height="192"></canvas></button>
+          <div class="metric-strip"><span>MSE <b id="static-mse">—</b></span><span>RMS <b id="static-rms">—</b></span></div>
+          <div class="view-foot"><span>Minimální chyba bez střídání</span><span>FLASH vypnutý</span></div>
+        </article>
+        <article class="view-card panel featured">
+          <div class="view-heading"><div><h2>Časový průměr</h2><p>Společná bitmapa · atributy A/B</p></div><span class="view-tag accent-tag">λ = <b id="lambda-badge">0,020</b></span></div>
+          <button class="canvas-button" type="button" data-inspect="mean" aria-label="Prohlédnout buňku časového průměru"><canvas id="mean-canvas" width="256" height="192"></canvas></button>
+          <div class="metric-strip"><span>MSE <b id="mean-mse">—</b></span><span>RMS chyby <b id="mean-rms">—</b></span><span>RMS A/B <b id="flicker-rms">—</b></span></div>
+          <div class="view-foot"><span id="gain">Zlepšení MSE oproti statickému: —</span><span id="phase-y">ΔY globálně —</span></div>
+        </article>
+      </div>
+
+      <div class="result-toolbar panel">
+        <div class="frame-switch" role="group" aria-label="Zobrazený stav časového řešení">
+          <span class="toolbar-label">Ukázat</span>
+          <button type="button" class="frame-button active" data-frame="mean" aria-pressed="true">Průměr</button>
+          <button type="button" class="frame-button" data-frame="a" aria-pressed="false">Snímek A</button>
+          <button type="button" class="frame-button" data-frame="b" aria-pressed="false">Snímek B</button>
+        </div>
+        <div class="exports" aria-label="Exportovat aktuální výsledek">
+          <button id="export-static" type="button" disabled>SCR statický</button>
+          <button id="export-a" type="button" disabled>SCR A</button>
+          <button id="export-b" type="button" disabled>SCR B</button>
+          <button id="export-tap" type="button" class="primary-button" disabled>TAP pro 48K</button>
+        </div>
+      </div>
+
+      <section class="inspector panel" aria-labelledby="inspector-title">
+        <div class="inspector-head"><div><h2 id="inspector-title">Inspektor buňky</h2><p>Klikněte na obraz nebo zadejte souřadnice atributové buňky.</p></div>
+          <div class="cell-coords"><label for="cell-x">Buňka X</label><input id="cell-x" type="number" min="0" max="31" value="0"><label for="cell-y">Y</label><input id="cell-y" type="number" min="0" max="23" value="0"><button id="inspect-cell" type="button">Zobrazit</button></div>
+        </div>
+        <div class="inspector-content">
+          <canvas id="zoom-canvas" width="8" height="8" aria-label="Zvětšená buňka 8 krát 8 pixelů"></canvas>
+          <div class="cell-readout"><span id="cell-label">Buňka 0, 0</span><span id="cell-representation">Časový průměr · atributy A/B</span><span id="cell-attrs">A — · B —</span><code id="cell-bitmap">Bitmapa: —</code></div>
+          <div class="endpoint-readout"><div><span class="endpoint-dot endpoint-a"></span><b>A</b><span id="endpoint-a">Inkoust — · papír —</span></div><div><span class="endpoint-dot endpoint-b"></span><b>B</b><span id="endpoint-b">Inkoust — · papír —</span></div></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="model" class="explanation">
+      <div class="section-label">Model a omezení</div>
+      <div class="explanation-grid">
+        <div><h2>Dvě barvy v každé buňce</h2><p>Obraz se dělí na buňky 8 × 8. V obou snímcích zůstává stejná jednobitová bitmapa, mění se barvy inkoustu a papíru. Jednotlivé barvy v buňce sdílejí nastavení BRIGHT. Model připouští 102 různých barevných průměrů celkem; v buňce jsou stále jen dvě barvy. Optimalizátor prochází legální možnosti přesně; při λ ≥ 0,25 je statické řešení globálním optimem.</p></div>
+        <div><h2>Co čísla říkají</h2><p>Průměr se počítá v linearizovaném sRGB a až potom převádí zpět do sRGB. MSE a RMS jsou chyby na kanál. RMS A/B měří rozdíl snímků, ne lidské vnímání. Použitá nominální paleta je sRGB 205/255; nejde o měření konkrétní ULA, CRT ani vnímaného blikání.</p></div>
+        <div><h2>Časování a fáze</h2><p>Model Spectrum 48K používá 50,08 snímku za sekundu; střídání A/B tak tvoří cyklus přibližně 25,04 Hz. Prohlížeč časování nesimuluje. Prohození fáze buněk ukazuje, že stejné pixelové RMS může doprovázet jiný celoplošný rozdíl lineárního jasu Y.</p></div>
+        <div><h2>Zdroje</h2><p>Earthrise: <a href="https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/" target="_blank" rel="noreferrer">NASA · Apollo 8</a> (Bill Anders). Rozložení atributů a obrazovky odpovídá dokumentaci <a href="https://worldofspectrum.org/faq/reference/48kreference.htm" target="_blank" rel="noreferrer">ZX Spectrum 48K</a>; paleta 205/255 je deklarovaný model experimentu, nikoli kalibrace. TAP program běží do resetu; do BASICu se nevrací.</p></div>
+        <div><h2>Předpočítané srovnání</h2><p>Grafy a <a href="./results.json">strojová data</a> pocházejí z odděleného benchmarku s vlastními motivy. Referenční fotografie byla upravena přes Pillow LANCZOS; prohlížeč ji převzorkuje jinak. Čísla proto nejsou metrikami aktuálního vstupu výše.</p></div>
+      </div>
+      <figure class="benchmark-figure"><img src="./assets/comparison.png" alt="Srovnání chyby a RMS rozdílu snímků A/B pro různé hodnoty lambda a vstupní motivy"><figcaption>Samostatný běh benchmarku. <a href="./assets/frontier.svg">Zobrazit křivku kompromisu</a>.</figcaption></figure>
+      <div class="run-note"><span>Lokální běh</span><code>python tools/serve.py</code><span>Otevřete localhost URL vypsanou serverem.</span></div>
+    </section>
+    <noscript><p class="noscript">Tato laboratoř potřebuje JavaScript. Spusťte lokální server podle příkazu níže a stránku otevřete přes localhost, ne přes file://.</p></noscript>
+  </main>
+  <footer><span>Lokální experiment · bez nahrávání obrázků</span><span>Výpočty probíhají v prohlížeči</span></footer>
+  <script data-goatcounter="https://aixp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

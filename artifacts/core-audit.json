@@ -1,0 +1,505 @@
+{
+  "caseCount": 18,
+  "seededCases": 12,
+  "pathologicalCases": 6,
+  "lambdas": [
+    0,
+    0.005,
+    0.02,
+    0.08,
+    0.2499
+  ],
+  "maxOracleError": 2.7755575615628914e-17,
+  "maxMetricError": 7.494005416219807e-16,
+  "maxSwapError": 0,
+  "totalOracleMs": 386,
+  "sweeps": [
+    {
+      "name": "sweep-seed-3",
+      "points": [
+        {
+          "lambda": 0,
+          "mse": 0.062437027996229154,
+          "flicker": 0.24846989465068017,
+          "objective": 0.062437027996229154,
+          "static": false
+        },
+        {
+          "lambda": 0.001,
+          "mse": 0.062437027996229154,
+          "flicker": 0.24846989465068017,
+          "objective": 0.06268549789087983,
+          "static": false
+        },
+        {
+          "lambda": 0.005,
+          "mse": 0.062437027996229154,
+          "flicker": 0.24846989465068017,
+          "objective": 0.06367937746948256,
+          "static": false
+        },
+        {
+          "lambda": 0.02,
+          "mse": 0.062437027996229154,
+          "flicker": 0.24846989465068017,
+          "objective": 0.06740642588924275,
+          "static": false
+        },
+        {
+          "lambda": 0.08,
+          "mse": 0.062437027996229154,
+          "flicker": 0.24846989465068017,
+          "objective": 0.08231461956828356,
+          "static": false
+        },
+        {
+          "lambda": 0.2499,
+          "mse": 0.0881724843689373,
+          "flicker": 0,
+          "objective": 0.0881724843689373,
+          "static": true
+        },
+        {
+          "lambda": 0.25,
+          "mse": 0.0881724843689373,
+          "flicker": 0,
+          "objective": 0.0881724843689373,
+          "static": true
+        },
+        {
+          "lambda": 0.5,
+          "mse": 0.0881724843689373,
+          "flicker": 0,
+          "objective": 0.0881724843689373,
+          "static": true
+        },
+        {
+          "lambda": 1000000,
+          "mse": 0.0881724843689373,
+          "flicker": 0,
+          "objective": 0.0881724843689373,
+          "static": true
+        }
+      ]
+    },
+    {
+      "name": "sweep-gray150",
+      "points": [
+        {
+          "lambda": 0,
+          "mse": 6.784531585975938e-8,
+          "flicker": 0.3727048419760209,
+          "objective": 6.784531585975938e-8,
+          "static": false
+        },
+        {
+          "lambda": 0.001,
+          "mse": 6.784531585975938e-8,
+          "flicker": 0.3727048419760209,
+          "objective": 0.00037277268729188064,
+          "static": false
+        },
+        {
+          "lambda": 0.005,
+          "mse": 6.784531585975938e-8,
+          "flicker": 0.3727048419760209,
+          "objective": 0.0018635920551959642,
+          "static": false
+        },
+        {
+          "lambda": 0.02,
+          "mse": 6.784531585975938e-8,
+          "flicker": 0.3727048419760209,
+          "objective": 0.007454164684836278,
+          "static": false
+        },
+        {
+          "lambda": 0.08,
+          "mse": 6.784531585975938e-8,
+          "flicker": 0.3727048419760209,
+          "objective": 0.02981645520339753,
+          "static": false
+        },
+        {
+          "lambda": 0.2499,
+          "mse": 0.09301726174356346,
+          "flicker": 0,
+          "objective": 0.09301726174356346,
+          "static": true
+        },
+        {
+          "lambda": 0.25,
+          "mse": 0.09301726174356346,
+          "flicker": 0,
+          "objective": 0.09301726174356346,
+          "static": true
+        },
+        {
+          "lambda": 0.5,
+          "mse": 0.09301726174356346,
+          "flicker": 0,
+          "objective": 0.09301726174356346,
+          "static": true
+        },
+        {
+          "lambda": 1000000,
+          "mse": 0.09301726174356346,
+          "flicker": 0,
+          "objective": 0.09301726174356346,
+          "static": true
+        }
+      ]
+    },
+    {
+      "name": "sweep-saturated",
+      "points": [
+        {
+          "lambda": 0,
+          "mse": 0.15977590326031832,
+          "flicker": 0.19699963092427872,
+          "objective": 0.15977590326031832,
+          "static": false
+        },
+        {
+          "lambda": 0.001,
+          "mse": 0.15977590326031832,
+          "flicker": 0.19699963092427872,
+          "objective": 0.1599729028912426,
+          "static": false
+        },
+        {
+          "lambda": 0.005,
+          "mse": 0.15977590326031832,
+          "flicker": 0.19699963092427872,
+          "objective": 0.1607609014149397,
+          "static": false
+        },
+        {
+          "lambda": 0.02,
+          "mse": 0.15977590326031832,
+          "flicker": 0.19699963092427872,
+          "objective": 0.1637158958788039,
+          "static": false
+        },
+        {
+          "lambda": 0.08,
+          "mse": 0.15977590326031832,
+          "flicker": 0.19699963092427872,
+          "objective": 0.1755358737342606,
+          "static": false
+        },
+        {
+          "lambda": 0.2499,
+          "mse": 0.199301621982776,
+          "flicker": 0,
+          "objective": 0.199301621982776,
+          "static": true
+        },
+        {
+          "lambda": 0.25,
+          "mse": 0.199301621982776,
+          "flicker": 0,
+          "objective": 0.199301621982776,
+          "static": true
+        },
+        {
+          "lambda": 0.5,
+          "mse": 0.199301621982776,
+          "flicker": 0,
+          "objective": 0.199301621982776,
+          "static": true
+        },
+        {
+          "lambda": 1000000,
+          "mse": 0.199301621982776,
+          "flicker": 0,
+          "objective": 0.199301621982776,
+          "static": true
+        }
+      ]
+    },
+    {
+      "name": "sweep-checker",
+      "points": [
+        {
+          "lambda": 0,
+          "mse": 0,
+          "flicker": 0,
+          "objective": 0,
+          "static": true
+        },
+        {
+          "lambda": 0.001,
+          "mse": 0,
+          "flicker": 0,
+          "objective": 0,
+          "static": true
+        },
+        {
+          "lambda": 0.005,
+          "mse": 0,
+          "flicker": 0,
+          "objective": 0,
+          "static": true
+        },
+        {
+          "lambda": 0.02,
+          "mse": 0,
+          "flicker": 0,
+          "objective": 0,
+          "static": true
+        },
+        {
+          "lambda": 0.08,
+          "mse": 0,
+          "flicker": 0,
+          "objective": 0,
+          "static": true
+        },
+        {
+          "lambda": 0.2499,
+          "mse": 0,
+          "flicker": 0,
+          "objective": 0,
+          "static": true
+        },
+        {
+          "lambda": 0.25,
+          "mse": 0,
+          "flicker": 0,
+          "objective": 0,
+          "static": true
+        },
+        {
+          "lambda": 0.5,
+          "mse": 0,
+          "flicker": 0,
+          "objective": 0,
+          "static": true
+        },
+        {
+          "lambda": 1000000,
+          "mse": 0,
+          "flicker": 0,
+          "objective": 0,
+          "static": true
+        }
+      ]
+    }
+  ],
+  "maxStaticOracleError": {
+    "1000000": 0,
+    "0.25": 0,
+    "0.5": 0,
+    "1.7976931348623157e+308": 0
+  },
+  "invalidLambdaRejected": true,
+  "means": {
+    "byBrightness": [
+      27,
+      64,
+      27
+    ],
+    "distinctMeans": 102
+  },
+  "evidence": [
+    {
+      "name": "seed-1",
+      "lambda": 0,
+      "oracleObjective": 0.05925165112415773,
+      "optimizedObjective": 0.05925165112415773,
+      "mse": 0.05925165112415773,
+      "flicker": 0.24846989465068017,
+      "oracleError": 0,
+      "metricError": 7.494005416219807e-16,
+      "swapError": 0
+    },
+    {
+      "name": "seed-2",
+      "lambda": 0.005,
+      "oracleObjective": 0.061586256345637656,
+      "optimizedObjective": 0.06158625634563767,
+      "mse": 0.060188613188227595,
+      "flicker": 0.2795286314820156,
+      "oracleError": 1.3877787807814457e-17,
+      "metricError": 6.106226635438361e-16,
+      "swapError": 0
+    },
+    {
+      "name": "seed-3",
+      "lambda": 0.02,
+      "oracleObjective": 0.06740642588924274,
+      "optimizedObjective": 0.06740642588924275,
+      "mse": 0.062437027996229154,
+      "flicker": 0.24846989465068017,
+      "oracleError": 1.3877787807814457e-17,
+      "metricError": 7.494005416219807e-16,
+      "swapError": 0
+    },
+    {
+      "name": "seed-4",
+      "lambda": 0.08,
+      "oracleObjective": 0.08419026946009371,
+      "optimizedObjective": 0.08419026946009371,
+      "mse": 0.0686609010444262,
+      "flicker": 0.19411710519584394,
+      "oracleError": 0,
+      "metricError": 1.942890293094024e-16,
+      "swapError": 0
+    },
+    {
+      "name": "seed-5",
+      "lambda": 0.2499,
+      "oracleObjective": 0.09267124500140445,
+      "optimizedObjective": 0.09267124500140445,
+      "mse": 0.09267124500140445,
+      "flicker": 0,
+      "oracleError": 0,
+      "metricError": 0,
+      "swapError": 0
+    },
+    {
+      "name": "seed-6",
+      "lambda": 0,
+      "oracleObjective": 0.06674134113916134,
+      "optimizedObjective": 0.06674134113916134,
+      "mse": 0.06674134113916134,
+      "flicker": 0.26506358062758706,
+      "oracleError": 0,
+      "metricError": 7.216449660063518e-16,
+      "swapError": 0
+    },
+    {
+      "name": "seed-7",
+      "lambda": 0.005,
+      "oracleObjective": 0.06933974307539821,
+      "optimizedObjective": 0.0693397430753982,
+      "mse": 0.0680973936021448,
+      "flicker": 0.24846989465068017,
+      "oracleError": 1.3877787807814457e-17,
+      "metricError": 7.494005416219807e-16,
+      "swapError": 0
+    },
+    {
+      "name": "seed-8",
+      "lambda": 0.02,
+      "oracleObjective": 0.07132704420330765,
+      "optimizedObjective": 0.07132704420330765,
+      "mse": 0.06635764631029405,
+      "flicker": 0.24846989465068017,
+      "oracleError": 0,
+      "metricError": 7.494005416219807e-16,
+      "swapError": 0
+    },
+    {
+      "name": "seed-9",
+      "lambda": 0.08,
+      "oracleObjective": 0.08448073676976357,
+      "optimizedObjective": 0.08448073676976359,
+      "mse": 0.06460314519770917,
+      "flicker": 0.24846989465068017,
+      "oracleError": 1.3877787807814457e-17,
+      "metricError": 7.494005416219807e-16,
+      "swapError": 0
+    },
+    {
+      "name": "seed-10",
+      "lambda": 0.2499,
+      "oracleObjective": 0.08455755227925217,
+      "optimizedObjective": 0.08455755227925217,
+      "mse": 0.08455755227925217,
+      "flicker": 0,
+      "oracleError": 0,
+      "metricError": 2.7755575615628914e-17,
+      "swapError": 0
+    },
+    {
+      "name": "seed-11",
+      "lambda": 0,
+      "oracleObjective": 0.06105279576663956,
+      "optimizedObjective": 0.06105279576663956,
+      "mse": 0.06105279576663956,
+      "flicker": 0.24846989465068017,
+      "oracleError": 0,
+      "metricError": 7.494005416219807e-16,
+      "swapError": 0
+    },
+    {
+      "name": "seed-12",
+      "lambda": 0.005,
+      "oracleObjective": 0.0656516666578001,
+      "optimizedObjective": 0.0656516666578001,
+      "mse": 0.0644093171845467,
+      "flicker": 0.24846989465068017,
+      "oracleError": 0,
+      "metricError": 7.494005416219807e-16,
+      "swapError": 0
+    },
+    {
+      "name": "uniform-gray150",
+      "lambda": 0.08,
+      "oracleObjective": 0.02981645520339753,
+      "optimizedObjective": 0.02981645520339753,
+      "mse": 6.784531585975938e-8,
+      "flicker": 0.3727048419760209,
+      "oracleError": 0,
+      "metricError": 5.551115123125783e-16,
+      "swapError": 0
+    },
+    {
+      "name": "uniform-black-tie",
+      "lambda": 0.08,
+      "oracleObjective": 0,
+      "optimizedObjective": 0,
+      "mse": 0,
+      "flicker": 0,
+      "oracleError": 0,
+      "metricError": 0,
+      "swapError": 0
+    },
+    {
+      "name": "saturated-colors",
+      "lambda": 0.08,
+      "oracleObjective": 0.17553587373426058,
+      "optimizedObjective": 0.1755358737342606,
+      "mse": 0.15977590326031832,
+      "flicker": 0.19699963092427872,
+      "oracleError": 2.7755575615628914e-17,
+      "metricError": 3.3306690738754696e-16,
+      "swapError": 0
+    },
+    {
+      "name": "checkerboard",
+      "lambda": 0.08,
+      "oracleObjective": 0,
+      "optimizedObjective": 0,
+      "mse": 0,
+      "flicker": 0,
+      "oracleError": 0,
+      "metricError": 0,
+      "swapError": 0
+    },
+    {
+      "name": "vertical-edge",
+      "lambda": 0.08,
+      "oracleObjective": 0,
+      "optimizedObjective": 0,
+      "mse": 0,
+      "flicker": 0,
+      "oracleError": 0,
+      "metricError": 0,
+      "swapError": 0
+    },
+    {
+      "name": "palette-midpoint-tie",
+      "lambda": 0.08,
+      "oracleObjective": 0.0189032370648017,
+      "optimizedObjective": 0.018903237064801705,
+      "mse": 0.003995043385760883,
+      "flicker": 0.18635242098801028,
+      "oracleError": 6.938893903907228e-18,
+      "metricError": 2.7755575615628914e-17,
+      "swapError": 0
+    }
+  ]
+}

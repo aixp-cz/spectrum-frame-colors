@@ -1,0 +1,92 @@
+{
+  "emulator": "z80-emulator@2.3.0",
+  "emulatorMethod": "third-party Z80.step() instruction execution with HAL callbacks and frame-scheduled maskable IM 2 interrupts",
+  "scope": "TAP structure plus CPU execution from 8000h; no Spectrum ROM/loader or ULA contention model",
+  "tapBytes": 11017,
+  "loadedCodeBytes": 10924,
+  "irqCount": 6,
+  "frameT": 69888,
+  "activeDisplayStartT": 14335,
+  "screenBitmapUnchanged": true,
+  "screenAttributesAfterSixthIRQ": "B",
+  "copies": [
+    {
+      "irq": 1,
+      "plane": "A",
+      "interruptPhaseT": 3,
+      "irqDispatchT": 209667,
+      "firstWriteTFromFrameStart": 97,
+      "lastWriteTFromFrameStart": 12369,
+      "lastWriteTFromDispatch": 12366,
+      "writes": 768,
+      "firstAddress": "0x5800",
+      "lastAddress": "0x5aff",
+      "bcAfterLDI": 0
+    },
+    {
+      "irq": 2,
+      "plane": "B",
+      "interruptPhaseT": 1,
+      "irqDispatchT": 279553,
+      "firstWriteTFromFrameStart": 95,
+      "lastWriteTFromFrameStart": 12367,
+      "lastWriteTFromDispatch": 12366,
+      "writes": 768,
+      "firstAddress": "0x5800",
+      "lastAddress": "0x5aff",
+      "bcAfterLDI": 0
+    },
+    {
+      "irq": 3,
+      "plane": "A",
+      "interruptPhaseT": 1,
+      "irqDispatchT": 349441,
+      "firstWriteTFromFrameStart": 95,
+      "lastWriteTFromFrameStart": 12367,
+      "lastWriteTFromDispatch": 12366,
+      "writes": 768,
+      "firstAddress": "0x5800",
+      "lastAddress": "0x5aff",
+      "bcAfterLDI": 0
+    },
+    {
+      "irq": 4,
+      "plane": "B",
+      "interruptPhaseT": 3,
+      "irqDispatchT": 419331,
+      "firstWriteTFromFrameStart": 97,
+      "lastWriteTFromFrameStart": 12369,
+      "lastWriteTFromDispatch": 12366,
+      "writes": 768,
+      "firstAddress": "0x5800",
+      "lastAddress": "0x5aff",
+      "bcAfterLDI": 0
+    },
+    {
+      "irq": 5,
+      "plane": "A",
+      "interruptPhaseT": 3,
+      "irqDispatchT": 489219,
+      "firstWriteTFromFrameStart": 97,
+      "lastWriteTFromFrameStart": 12369,
+      "lastWriteTFromDispatch": 12366,
+      "writes": 768,
+      "firstAddress": "0x5800",
+      "lastAddress": "0x5aff",
+      "bcAfterLDI": 0
+    },
+    {
+      "irq": 6,
+      "plane": "B",
+      "interruptPhaseT": 1,
+      "irqDispatchT": 559105,
+      "firstWriteTFromFrameStart": 95,
+      "lastWriteTFromFrameStart": 12367,
+      "lastWriteTFromDispatch": 12366,
+      "writes": 768,
+      "firstAddress": "0x5800",
+      "lastAddress": "0x5aff",
+      "bcAfterLDI": 0
+    }
+  ]
+}

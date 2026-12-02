@@ -1,0 +1,378 @@
+{
+  "methodology": "Each 256x192 RGB fixture was optimized independently with exact static mode and temporal mode at each listed lambda. Error and flicker are mean squared linear-light sRGB units across all channels; objective = MSE + lambda*flicker. Relative gain compares MSE against the static baseline only.",
+  "dimensions": {
+    "width": 256,
+    "height": 192,
+    "channels": 3
+  },
+  "lambdas": [
+    0,
+    0.005,
+    0.02,
+    0.08,
+    0.25
+  ],
+  "runtime": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26220",
+    "logicalCPUs": 16,
+    "cpuModel": "11th Gen Intel(R) Core(TM) i7-11700F @ 2.50GHz",
+    "totalMemoryBytes": 68548886528
+  },
+  "photoCredit": {
+    "author": "NASA / Bill Anders",
+    "mission": "Apollo 8",
+    "source": "artifacts/sources/earthrise-nasa.jpg",
+    "crop": {
+      "x": 0,
+      "y": 150,
+      "width": 1200,
+      "height": 900
+    },
+    "resize": "256x192 Pillow LANCZOS, RGB"
+  },
+  "phaseExperiment": {
+    "fixture": "photo",
+    "lambda": 0.02,
+    "cellPattern": "(cellX+cellY)%2 swaps A/B",
+    "exactMeanRGBUnchanged": true,
+    "exactMeanMSE": 0.0007885789505463666,
+    "phasedMeanMSE": 0.0007885789505463666,
+    "meanMSEAbsoluteDelta": 0,
+    "exactRmsFlicker": 0.20832760022256694,
+    "phasedRmsFlicker": 0.20832760022256694,
+    "rmsFlickerAbsoluteDelta": 0,
+    "temporalMeanLuminanceYBefore": 0.041567406700866796,
+    "temporalMeanLuminanceYAfter": 0.041567406700866796,
+    "frameAYBefore": 0.00837033495739309,
+    "frameBYBefore": 0.07480198480154217,
+    "frameAYAfter": 0.043481571507935746,
+    "frameBYAfter": 0.039690748250999504,
+    "globalFrameDeltaYBefore": -0.06643164984414908,
+    "globalFrameDeltaYAfter": 0.003790823256936242,
+    "globalFrameDeltaYAbsBefore": 0.06643164984414908,
+    "globalFrameDeltaYAbsAfter": 0.003790823256936242,
+    "luminanceFormula": "linear sRGB Y=0.2126R+0.7152G+0.0722B; each frame Y is sum across pixels divided by N; ΔY=frame A minus frame B",
+    "exportedTAP": "photo/checkerboard-phase.tap"
+  },
+  "inputs": [
+    {
+      "id": "gradient",
+      "label": "Procedural RGB gradient",
+      "formula": "R=round(255*x/255), G=round(255*y/191), B=round(255*(0.2+0.8*(x+y)/446))",
+      "static": {
+        "input": "gradient",
+        "mode": "static",
+        "lambda": null,
+        "mse": 0.028963300187660926,
+        "flicker": 0,
+        "objective": 0.028963300187660926,
+        "rmsError": 0.17018607518731058,
+        "rmsFlicker": 0,
+        "relativeMseGainPercent": 0,
+        "durationMs": 94.38739999999999
+      },
+      "temporal": [
+        {
+          "input": "gradient",
+          "mode": "temporal",
+          "lambda": 0,
+          "mse": 0.005832235380078227,
+          "flicker": 0.28274639173823124,
+          "objective": 0.005832235380078227,
+          "rmsError": 0.07636907345305577,
+          "rmsFlicker": 0.5317390259687841,
+          "relativeMseGainPercent": 79.86336038265797,
+          "durationMs": 371.083
+        },
+        {
+          "input": "gradient",
+          "mode": "temporal",
+          "lambda": 0.005,
+          "mse": 0.0058895152859523995,
+          "flicker": 0.2548337856383529,
+          "objective": 0.007163684214144164,
+          "rmsError": 0.07674317745540903,
+          "rmsFlicker": 0.5048106433489223,
+          "relativeMseGainPercent": 79.66559318933733,
+          "durationMs": 346.12579999999997
+        },
+        {
+          "input": "gradient",
+          "mode": "temporal",
+          "lambda": 0.02,
+          "mse": 0.006670819393412587,
+          "flicker": 0.18975518144102527,
+          "objective": 0.010465923022233092,
+          "rmsError": 0.08167508428775931,
+          "rmsFlicker": 0.43560897768643986,
+          "relativeMseGainPercent": 76.96802729595531,
+          "durationMs": 335.18500000000006
+        },
+        {
+          "input": "gradient",
+          "mode": "temporal",
+          "lambda": 0.08,
+          "mse": 0.009634975374345517,
+          "flicker": 0.11860539500194123,
+          "objective": 0.019123406974500816,
+          "rmsError": 0.098157910401279,
+          "rmsFlicker": 0.34439133990555165,
+          "relativeMseGainPercent": 66.73384831176715,
+          "durationMs": 333.0676000000001
+        },
+        {
+          "input": "gradient",
+          "mode": "temporal",
+          "lambda": 0.25,
+          "mse": 0.028963300187660926,
+          "flicker": 0,
+          "objective": 0.028963300187660926,
+          "rmsError": 0.17018607518731058,
+          "rmsFlicker": 0,
+          "relativeMseGainPercent": 0,
+          "durationMs": 78.85580000000004
+        }
+      ]
+    },
+    {
+      "id": "sunset",
+      "label": "Synthetic sunset scene",
+      "formula": "Vertical sky interpolation; a radius-30 sun centered at (178,79); sine-defined ridge, waterline, and foreground; fixed RGB constants in tools/benchmark.mjs.",
+      "static": {
+        "input": "sunset",
+        "mode": "static",
+        "lambda": null,
+        "mse": 0.01682158858826419,
+        "flicker": 0,
+        "objective": 0.01682158858826419,
+        "rmsError": 0.12969806701822578,
+        "rmsFlicker": 0,
+        "relativeMseGainPercent": 0,
+        "durationMs": 75.32209999999986
+      },
+      "temporal": [
+        {
+          "input": "sunset",
+          "mode": "temporal",
+          "lambda": 0,
+          "mse": 0.007550821715950687,
+          "flicker": 0.11820608277466856,
+          "objective": 0.007550821715950687,
+          "rmsError": 0.0868954643002193,
+          "rmsFlicker": 0.34381111496673367,
+          "relativeMseGainPercent": 55.112314890291515,
+          "durationMs": 321.8356000000001
+        },
+        {
+          "input": "sunset",
+          "mode": "temporal",
+          "lambda": 0.005,
+          "mse": 0.007569036495004493,
+          "flicker": 0.11101982469010536,
+          "objective": 0.00812413561845502,
+          "rmsError": 0.0870002097411523,
+          "rmsFlicker": 0.33319637556567955,
+          "relativeMseGainPercent": 55.00403273276381,
+          "durationMs": 334.7691
+        },
+        {
+          "input": "sunset",
+          "mode": "temporal",
+          "lambda": 0.02,
+          "mse": 0.007848361264418117,
+          "flicker": 0.089175113907176,
+          "objective": 0.009631863542561637,
+          "rmsError": 0.0885909773307537,
+          "rmsFlicker": 0.2986220251541671,
+          "relativeMseGainPercent": 53.343519113922255,
+          "durationMs": 337.9540000000002
+        },
+        {
+          "input": "sunset",
+          "mode": "temporal",
+          "lambda": 0.08,
+          "mse": 0.009141101960445238,
+          "flicker": 0.05269853998047565,
+          "objective": 0.01335698515888329,
+          "rmsError": 0.09560911023770297,
+          "rmsFlicker": 0.2295616256704845,
+          "relativeMseGainPercent": 45.658509524940754,
+          "durationMs": 369.2988
+        },
+        {
+          "input": "sunset",
+          "mode": "temporal",
+          "lambda": 0.25,
+          "mse": 0.01682158858826419,
+          "flicker": 0,
+          "objective": 0.01682158858826419,
+          "rmsError": 0.12969806701822578,
+          "rmsFlicker": 0,
+          "relativeMseGainPercent": 0,
+          "durationMs": 92.61110000000008
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "label": "Deterministic RGB noise",
+      "formula": "Xorshift32 stream, seed 0x5eed1234; low 8 bits per RGB channel.",
+      "static": {
+        "input": "noise",
+        "mode": "static",
+        "lambda": null,
+        "mse": 0.08741185566151903,
+        "flicker": 0,
+        "objective": 0.08741185566151903,
+        "rmsError": 0.29565496048860573,
+        "rmsFlicker": 0,
+        "relativeMseGainPercent": 0,
+        "durationMs": 265.6817000000001
+      },
+      "temporal": [
+        {
+          "input": "noise",
+          "mode": "temporal",
+          "lambda": 0,
+          "mse": 0.06266648633074134,
+          "flicker": 0.28801700353199855,
+          "objective": 0.06266648633074134,
+          "rmsError": 0.25033275121474086,
+          "rmsFlicker": 0.5366721564717127,
+          "relativeMseGainPercent": 28.308939495116153,
+          "durationMs": 1425.1040999999996
+        },
+        {
+          "input": "noise",
+          "mode": "temporal",
+          "lambda": 0.005,
+          "mse": 0.06272158907852338,
+          "flicker": 0.2628506994205427,
+          "objective": 0.06403584257562608,
+          "rmsError": 0.25044278603809567,
+          "rmsFlicker": 0.5126896716538599,
+          "relativeMseGainPercent": 28.245901423947178,
+          "durationMs": 1298.8186000000005
+        },
+        {
+          "input": "noise",
+          "mode": "temporal",
+          "lambda": 0.02,
+          "mse": 0.06295720070550974,
+          "flicker": 0.24066089788481004,
+          "objective": 0.06777041866320593,
+          "rmsError": 0.2509127352397836,
+          "rmsFlicker": 0.4905720109064622,
+          "relativeMseGainPercent": 27.976359466276456,
+          "durationMs": 1188.0553999999993
+        },
+        {
+          "input": "noise",
+          "mode": "temporal",
+          "lambda": 0.08,
+          "mse": 0.06729987798994355,
+          "flicker": 0.1639865390640547,
+          "objective": 0.08041880111506793,
+          "rmsError": 0.2594222002642479,
+          "rmsFlicker": 0.4049525145792463,
+          "relativeMseGainPercent": 23.00829506406337,
+          "durationMs": 1193.1461999999992
+        },
+        {
+          "input": "noise",
+          "mode": "temporal",
+          "lambda": 0.25,
+          "mse": 0.08741185566151903,
+          "flicker": 0,
+          "objective": 0.08741185566151903,
+          "rmsError": 0.29565496048860573,
+          "rmsFlicker": 0,
+          "relativeMseGainPercent": 0,
+          "durationMs": 215.65630000000056
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "label": "Earthrise (NASA/Bill Anders)",
+      "formula": "Source JPEG cropped to (0,150)-(1200,1050), resized 256x192 with Pillow LANCZOS; RGB.",
+      "static": {
+        "input": "photo",
+        "mode": "static",
+        "lambda": null,
+        "mse": 0.0075283292239044135,
+        "flicker": 0,
+        "objective": 0.0075283292239044135,
+        "rmsError": 0.08676594507008158,
+        "rmsFlicker": 0,
+        "relativeMseGainPercent": 0,
+        "durationMs": 222.6859999999997
+      },
+      "temporal": [
+        {
+          "input": "photo",
+          "mode": "temporal",
+          "lambda": 0,
+          "mse": 0.0007435454156474938,
+          "flicker": 0.05065251565205763,
+          "objective": 0.0007435454156474938,
+          "rmsError": 0.027268029185247213,
+          "rmsFlicker": 0.225061137587229,
+          "relativeMseGainPercent": 90.12336743607675,
+          "durationMs": 710.4854999999989
+        },
+        {
+          "input": "photo",
+          "mode": "temporal",
+          "lambda": 0.005,
+          "mse": 0.000752570652009888,
+          "flicker": 0.0474159186604218,
+          "objective": 0.000989650245311997,
+          "rmsError": 0.027433021197270417,
+          "rmsFlicker": 0.21775196591631912,
+          "relativeMseGainPercent": 90.00348377937193,
+          "durationMs": 518.2511000000013
+        },
+        {
+          "input": "photo",
+          "mode": "temporal",
+          "lambda": 0.02,
+          "mse": 0.0007885789505463672,
+          "flicker": 0.043400389014493695,
+          "objective": 0.0016565867308362412,
+          "rmsError": 0.028081647931458138,
+          "rmsFlicker": 0.208327600222567,
+          "relativeMseGainPercent": 89.52517979630296,
+          "durationMs": 566.5218999999997
+        },
+        {
+          "input": "photo",
+          "mode": "temporal",
+          "lambda": 0.08,
+          "mse": 0.0010653580752290317,
+          "flicker": 0.03807878892772278,
+          "objective": 0.004111661189446855,
+          "rmsError": 0.032639823455849634,
+          "rmsFlicker": 0.1951378715875593,
+          "relativeMseGainPercent": 85.8486784578145,
+          "durationMs": 442.59299999999894
+        },
+        {
+          "input": "photo",
+          "mode": "temporal",
+          "lambda": 0.25,
+          "mse": 0.0075283292239044135,
+          "flicker": 0,
+          "objective": 0.0075283292239044135,
+          "rmsError": 0.08676594507008158,
+          "rmsFlicker": 0,
+          "relativeMseGainPercent": 0,
+          "durationMs": 108.20010000000002
+        }
+      ]
+    }
+  ]
+}

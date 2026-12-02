@@ -1,0 +1,17 @@
+ABOUT_ME.*
+KICKOFF.md
+setup.sh
+setup.ps1
+tools/emulator/node_modules/
+tools/emulator/.npm-cache/
+tools/emulator/npm-cache/
+artifacts/tmp/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+venv/
+.cache/
+.pytest_cache/
+.ruff_cache/
+browser-screenshots/

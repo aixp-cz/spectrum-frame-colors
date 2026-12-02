@@ -1,0 +1,10 @@
+{
+  "name": "barva-mezi-snimky",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/*.test.mjs",
+    "benchmark": "node tools/benchmark.mjs",
+    "verify:player": "node tools/verify-player.mjs"
+  }
+}
